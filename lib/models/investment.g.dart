@@ -19,8 +19,8 @@ class InvestmentAdapter extends TypeAdapter<Investment> {
     return Investment(
       id: fields[0] as String,
       name: fields[1] as String,
-      transactions: (fields[2] as List).cast<Transaction>(),
-      currentPrice: fields[3] as double,
+      transactions: (fields[2] as List?)?.cast<Transaction>() ?? [],
+      currentPrice: (fields[3] as double?) ?? 0.0,
       priceHistory: (fields[4] as List?)?.cast<PricePoint>(),
     );
   }

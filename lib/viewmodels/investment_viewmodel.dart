@@ -55,6 +55,8 @@ class InvestmentViewModel extends ChangeNotifier {
       amount: amount,
       price: price,
       type: TransactionType.buy,
+      fees: 0.0,
+      notes: 'Initial investment',
     );
 
     final investment = Investment(
@@ -86,8 +88,10 @@ class InvestmentViewModel extends ChangeNotifier {
     double amount,
     double price,
     DateTime date,
-    TransactionType type,
-  ) async {
+    TransactionType type, {
+    double fees = 0.0,
+    String? notes,
+  }) async {
     final index = _investments.indexWhere((i) => i.id == investmentId);
     if (index != -1) {
       final investment = _investments[index];
@@ -97,11 +101,10 @@ class InvestmentViewModel extends ChangeNotifier {
         amount: amount,
         price: price,
         type: type,
+        fees: fees,
+        notes: notes,
       );
       investment.transactions.add(transaction);
-
-      // If it's a buy, maybe we want to update current price?
-      // Or keep it separate. Let's keep it separate.
 
       await _storageService.updateInvestment(investment);
       notifyListeners();
@@ -111,5 +114,18 @@ class InvestmentViewModel extends ChangeNotifier {
   Future<void> deleteInvestment(String id) async {
     await _storageService.deleteInvestment(id);
     _loadInvestments();
+  }
+
+  Future<void> deleteTransaction(
+    String investmentId,
+    String transactionId,
+  ) async {
+    final index = _investments.indexWhere((i) => i.id == investmentId);
+    if (index != -1) {
+      final investment = _investments[index];
+      investment.transactions.removeWhere((t) => t.id == transactionId);
+      await _storageService.updateInvestment(investment);
+      notifyListeners();
+    }
   }
 }

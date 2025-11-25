@@ -13,10 +13,10 @@ class Investment {
   @HiveField(1)
   final String name;
 
-  @HiveField(2)
+  @HiveField(2, defaultValue: [])
   final List<Transaction> transactions;
 
-  @HiveField(3)
+  @HiveField(3, defaultValue: 0.0)
   double currentPrice;
 
   @HiveField(4)

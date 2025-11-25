@@ -24,8 +24,14 @@ class Transaction {
   @HiveField(3)
   final double price; // Price per unit
 
-  @HiveField(4)
+  @HiveField(4, defaultValue: TransactionType.buy)
   final TransactionType type;
+
+  @HiveField(5, defaultValue: 0.0)
+  final double fees;
+
+  @HiveField(6)
+  final String? notes;
 
   Transaction({
     required this.id,
@@ -33,5 +39,7 @@ class Transaction {
     required this.amount,
     required this.price,
     required this.type,
+    this.fees = 0.0,
+    this.notes,
   });
 }
